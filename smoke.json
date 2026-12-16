@@ -1,5 +1,6 @@
 {
   "procfile": "docker.io/paketobuildpacks/procfile",
   "go-dist": "docker.io/paketobuildpacks/go-dist",
-  "build-plan": "docker.io/paketocommunity/build-plan"
+  "build-plan": "docker.io/paketocommunity/build-plan",
+  "nodejs": "docker.io/paketobuildpacks/nodejs"
 }

@@ -22,6 +22,7 @@ var (
 		Procfile  string `json:"procfile"`
 		GoDist    string `json:"go-dist"`
 		BuildPlan string `json:"build-plan"`
+		Nodejs    string `json:"nodejs"`
 	}
 )
 
@@ -48,11 +49,13 @@ func TestSmoke(t *testing.T) {
 	Expect(occam.NewDocker().Pull.Execute(config.Procfile))
 	Expect(occam.NewDocker().Pull.Execute(config.GoDist))
 	Expect(occam.NewDocker().Pull.Execute(config.BuildPlan))
+	Expect(occam.NewDocker().Pull.Execute(config.Nodejs))
 
 	suite := spec.New("Smoke", spec.Parallel(), spec.Report(report.Terminal{}))
 	suite("Go", testGo)
 	suite("Java Native Image", testJavaNativeImage)
 	suite("Java", testJava)
+	suite("Node.js", testNodejs)
 	suite("Procfile", testProcfile)
 	suite.Run(t)
 }
